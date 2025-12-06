@@ -1,0 +1,15 @@
+<div class="radio-group-container">
+    <label>{{ label() }}</label>
+    <mat-radio-group [value]="control().value()" (change)="onChange($event.value)" (blur)="onBlur()">
+        @for (option of options(); track option.value) {
+        <mat-radio-button [value]="option.value">{{ option.label }}</mat-radio-button>
+        }
+    </mat-radio-group>
+    @if (control().touched() && control().errors()) {
+    <div class="error-message">
+        @if (control().errors()?.['required']) {
+        Selection is required
+        }
+    </div>
+    }
+</div>

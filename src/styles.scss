@@ -1,0 +1,16 @@
+@use '@angular/material/prebuilt-themes/azure-blue.css';
+
+.spacer {
+    flex: 1 1 auto;
+}
+
+.content-container {
+    padding: 24px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Active router link style */
+.active-link {
+    background: rgba(255, 255, 255, 0.2);
+}

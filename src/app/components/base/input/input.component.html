@@ -1,0 +1,21 @@
+<mat-form-field appearance="fill">
+    <mat-label>{{ label() }}</mat-label>
+    <input matInput [type]="type()" [value]="control().value()" [errorStateMatcher]="matcher" (input)="onInput($event)"
+        (blur)="onBlur()">
+    @if (control().touched() && control().errors()) {
+    <mat-error>
+        @if (control().errors()?.['required']) {
+        Field is required
+        }
+        @if (control().errors()?.['email']) {
+        Invalid email address
+        }
+        @if (control().errors()?.['pattern']) {
+        Invalid format
+        }
+        @if (control().errors()?.['minLength']) {
+        Min length is {{ control().errors()?.['minLength'].requiredLength }}
+        }
+    </mat-error>
+    }
+</mat-form-field>

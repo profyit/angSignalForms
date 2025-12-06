@@ -1,0 +1,15 @@
+.form-step-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+.summary {
+    background: #f0f4c3;
+    /* Light lime background for survey */
+    padding: 16px;
+    border-radius: 4px;
+}

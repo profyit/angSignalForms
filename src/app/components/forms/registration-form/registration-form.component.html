@@ -1,0 +1,17 @@
+<app-stepper [steps]="steps" (onReset)="resetForms()"></app-stepper>
+
+<ng-template #step1Template>
+    <app-composite-one [group]="stepOneGroup"></app-composite-one>
+</ng-template>
+
+<ng-template #step2Template>
+    <app-composite-two [group]="stepTwoGroup"></app-composite-two>
+</ng-template>
+
+<ng-template #summaryTemplate>
+    <p>You are now done.</p>
+    <div class="summary">
+        <h4>Summary:</h4>
+        <pre>{{ summary() | json }}</pre>
+    </div>
+</ng-template>

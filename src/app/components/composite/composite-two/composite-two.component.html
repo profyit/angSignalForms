@@ -1,0 +1,10 @@
+<div class="composite-container">
+    <h3>Step 2: Preferences & Upload</h3>
+    <app-radio label="Preferred Contact Method" [control]="group().get('contactMethod')"
+        [options]="contactOptions"></app-radio>
+
+    <app-input label="Phone Number" type="tel" [control]="group().get('phone')"></app-input>
+    <app-input label="Password" type="password" [control]="group().get('password')"></app-input>
+
+    <app-file label="Upload Resume" [control]="group().get('resume')"></app-file>
+</div>

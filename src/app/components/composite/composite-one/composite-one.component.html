@@ -1,0 +1,7 @@
+<div class="composite-container">
+    <h3>Step 1: Personal Details</h3>
+    <app-input label="Full Name" [control]="group().get('fullName')"></app-input>
+    <app-input label="Email Address" type="email" [control]="group().get('email')"></app-input>
+
+    <app-select label="Country" [control]="group().get('country')" [options]="countryOptions"></app-select>
+</div>

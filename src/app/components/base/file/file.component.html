@@ -1,0 +1,20 @@
+<div class="file-upload-container">
+    <label>{{ label() }}</label>
+    <div class="upload-area">
+        <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none">
+        <button mat-raised-button color="primary" (click)="fileInput.click()">
+            <mat-icon>cloud_upload</mat-icon>
+            Upload File
+        </button>
+        <span class="file-name">
+            {{ control().value()?.name || 'No file chosen' }}
+        </span>
+    </div>
+    @if (control().touched() && control().errors()) {
+    <div class="error-message">
+        @if (control().errors()?.['required']) {
+        File is required
+        }
+    </div>
+    }
+</div>

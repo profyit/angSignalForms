@@ -1,0 +1,29 @@
+<app-stepper [steps]="steps" (onReset)="resetForms()"></app-stepper>
+
+<ng-template #step1Template>
+    <div class="form-step-container">
+        <h3>Rate your experience</h3>
+        <app-radio label="Overall Rating" [control]="experienceGroup.get('rating')"
+            [options]="ratingOptions"></app-radio>
+
+        <app-select label="Usage Frequency" [control]="experienceGroup.get('frequency')"
+            [options]="frequencyOptions"></app-select>
+    </div>
+</ng-template>
+
+<ng-template #step2Template>
+    <div class="form-step-container">
+        <h3>Tell us more</h3>
+        <app-input label="Comments (min 10 chars)" [control]="feedbackGroup.get('comments')"></app-input>
+
+        <app-radio label="Would you recommend us?" [control]="feedbackGroup.get('recommend')"
+            [options]="recommendOptions"></app-radio>
+    </div>
+</ng-template>
+
+<ng-template #summaryTemplate>
+    <h3>Review & Submit</h3>
+    <div class="summary">
+        <pre>{{ summary() | json }}</pre>
+    </div>
+</ng-template>

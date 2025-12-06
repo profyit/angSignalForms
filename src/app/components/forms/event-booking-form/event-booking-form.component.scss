@@ -1,0 +1,15 @@
+.booking-step {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    border: 1px dashed #bdbdbd;
+    border-radius: 8px;
+}
+
+.summary {
+    background: #e1bee7;
+    /* Light purple for booking */
+    padding: 16px;
+    border-radius: 4px;
+}

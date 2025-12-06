@@ -1,0 +1,22 @@
+<mat-stepper [linear]="true" #stepper>
+    @for (step of steps(); track step.label; let i = $index; let last = $last) {
+    <mat-step [completed]="step.isValid ? step.isValid()! : true">
+        <ng-template matStepLabel>{{ step.label }}</ng-template>
+
+        <!-- Render the step content provided by parent -->
+        <ng-container *ngTemplateOutlet="step.content"></ng-container>
+
+        <div class="actions">
+            @if (i > 0) {
+            <button mat-button matStepperPrevious>Back</button>
+            }
+
+            @if (!last) {
+            <button mat-button (click)="onNext(step, stepper)">Next</button>
+            } @else {
+            <button mat-button (click)="stepper.reset(); onReset.emit()">Reset</button>
+            }
+        </div>
+    </mat-step>
+    }
+</mat-stepper>

@@ -1,0 +1,26 @@
+<app-stepper [steps]="steps" (onReset)="resetForms()"></app-stepper>
+
+<ng-template #step1Template>
+    <div class="booking-step">
+        <h3>Who is attending?</h3>
+        <app-input label="Full Name" [control]="attendeeGroup.get('name')"></app-input>
+
+        <app-input label="Email Address" type="email" [control]="attendeeGroup.get('email')"></app-input>
+    </div>
+</ng-template>
+
+<ng-template #step2Template>
+    <div class="booking-step">
+        <h3>Choose your tickets</h3>
+        <app-select label="Ticket Type" [control]="ticketGroup.get('type')" [options]="ticketOptions"></app-select>
+
+        <app-input label="Quantity" type="number" [control]="ticketGroup.get('quantity')"></app-input>
+    </div>
+</ng-template>
+
+<ng-template #summaryTemplate>
+    <h3>Confirm Booking</h3>
+    <div class="summary">
+        <pre>{{ summary() | json }}</pre>
+    </div>
+</ng-template>
